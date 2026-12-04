@@ -13,6 +13,7 @@ from sklearn.model_selection import TimeSeriesSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from src.fraud_detection.config import SEED, seed_everything
 from src.fraud_detection.feature_contract import build_feature_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,10 +22,10 @@ OUTPUT = ROOT / "reports/feature_baselines"
 MODELS = ROOT / "models/feature_baselines"
 
 
-def make_model(name):
+def make_model(name, seed=SEED):
     if name == "logistic_regression":
-        return make_pipeline(StandardScaler(), LogisticRegression(penalty="l2", class_weight="balanced", max_iter=1000, random_state=42))
-    return RandomForestClassifier(n_estimators=200, max_depth=12, class_weight="balanced", random_state=42, n_jobs=-1)
+        return make_pipeline(StandardScaler(), LogisticRegression(penalty="l2", class_weight="balanced", max_iter=1000, random_state=seed))
+    return RandomForestClassifier(n_estimators=200, max_depth=12, class_weight="balanced", random_state=seed, n_jobs=-1)
 
 
 def prepare(train, later, feature_set):
@@ -36,11 +37,12 @@ def prepare(train, later, feature_set):
 
 
 def main():
+    seed_everything()
     train = pd.read_parquet(DATA / "creditcard_train.parquet").reset_index(drop=True)
     validation = pd.read_parquet(DATA / "creditcard_validation.parquet").reset_index(drop=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     MODELS.mkdir(parents=True, exist_ok=True)
-    results = {"seed": 42, "folds": 5, "validation_rows": len(validation), "test_used": False, "models": {}}
+    results = {"seed": SEED, "folds": 5, "validation_rows": len(validation), "test_used": False, "models": {}}
     predictions = {}
     for feature_set in ("F0", "F1"):
         for name in ("logistic_regression", "random_forest"):

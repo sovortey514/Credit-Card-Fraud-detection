@@ -35,3 +35,5 @@
 [17] Scikit-learn developers, [Probability calibration](https://scikit-learn.org/stable/modules/calibration.html), accessed 25 November 2026.
 
 [18] FastAPI, [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/), accessed 25 November 2026.
+
+[19] SHAP developers, [TreeExplainer documentation](https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html), accessed 1 December 2026.

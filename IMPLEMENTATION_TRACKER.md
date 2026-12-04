@@ -1,6 +1,6 @@
 # Fraud Detection Project Implementation Tracker
 
-Last reviewed: 2026-11-17 (feature-engineering update; earlier audits retain their original dates)
+Last reviewed: 2026-12-01 (setup and literature artifacts reconciled)
 
 ## Week 18: final evaluation and writing
 
@@ -20,9 +20,9 @@ See the [Week 18 record](docs/WEEK18_FINAL_EVALUATION.md). Earlier tracker entri
 |---|---|---|
 | Initialize Git repository | Complete | Git repository metadata exists in the project root. |
 | Create `data/raw` | Complete | Directory exists. |
-| Create `src/features` | To do | Directory was not found during the review. The current feature code is under `src/fraud_detection/`. |
-| Create `src/models` | To do | Directory was not found during the review. |
-| Create `api` | To do | Directory was not found during the review. The current API code is in the project root and `backend/`. |
+| Create `src/features` | Complete | Directory exists with a tracked `.gitkeep`; active feature code remains under `src/fraud_detection/`. |
+| Create `src/models` | Complete | Directory exists with a tracked `.gitkeep`; generated model artifacts remain under `models/`. |
+| Create `api` | Complete | Directory exists with a tracked `.gitkeep`; active API code is under `app/` and `backend/`. |
 | Create `tests` | Complete | Directory exists. |
 
 ## Dependencies
@@ -35,6 +35,8 @@ See the [Week 18 record](docs/WEEK18_FINAL_EVALUATION.md). Earlier tracker entri
 | Add imbalanced-learn | Complete | `imbalanced-learn` is listed in `requirements.txt`. |
 | Add FastAPI | Complete | `fastapi` is listed in `requirements.txt`. |
 | Add SHAP | Complete | `shap` is listed in `requirements.txt` and used by `src/explainability.py`. |
+| Add LightGBM | Complete | `lightgbm` is listed in `requirements.txt` and installed in the Python 3.12 environment. |
+| Add PyGAD | Complete | `pygad` is listed in `requirements.txt` and used by the genetic-search workflow. |
 
 ## Reproducible local execution
 
@@ -49,12 +51,13 @@ See the [Week 18 record](docs/WEEK18_FINAL_EVALUATION.md). Earlier tracker entri
 |---|---|---|
 | Define `SEED = 42` | Complete | Defined in `src/fraud_detection/config.py`. |
 | Seed Python and NumPy | Complete | `seed_everything()` seeds both Python's `random` module and NumPy. |
+| Use the central seed in baseline comparison | Complete | `scripts/compare_feature_baselines.py` imports `SEED` and calls `seed_everything()` before fitting. |
 
 ## Next actions
 
 - The project standard is Python 3.12, declared in `pyproject.toml` and aligned with Docker and the frozen evaluation environment.
 - Use the new stateful rolling-history context for chronological replay; one-off stateless inference remains an explicit reference-history mode.
-- Create `src/features/`, `src/models/`, and `api/` only if required by the final submission structure; current implementation uses `src/fraud_detection/` and `app/`.
+- Keep the requested submission directories present; active implementation remains in `src/fraud_detection/` and `app/` until a package move is justified.
 
 ## Research and thesis writing
 
@@ -67,6 +70,15 @@ See the [Week 18 record](docs/WEEK18_FINAL_EVALUATION.md). Earlier tracker entri
 | Draft Chapter 1: Introduction | Draft complete | [Chapter 1](docs/CHAPTER_1_INTRODUCTION.md) |
 | Draft Chapter 2: Literature Review | Draft complete | [Chapter 2](docs/CHAPTER_2_LITERATURE_REVIEW.md) and [Bibliography](docs/BIBLIOGRAPHY.md) |
 | Focus the chapters on card-not-present fraud and PCA features | Complete with limitation | Chapters 1–2 explain CNP as motivation but explicitly state that the dataset has no payment-channel field; `V1`–`V28` are treated as anonymized PCA components. | |
+
+## Task 4: literature synthesis and research gaps
+
+| Task | Status | Evidence / limitations |
+|---|---|---|
+| Review RF, LightGBM, XGBoost and GA tuning | Draft complete | [Chapter 2, section 2.6](docs/CHAPTER_2_LITERATURE_REVIEW.md#26-ensembles-and-genetic-search); exploratory LightGBM and GA results exist but do not establish an equal-budget advantage. |
+| Synthesize isotonic calibration, operational thresholds and TreeSHAP | Draft complete | [Sections 2.5 and 2.7](docs/CHAPTER_2_LITERATURE_REVIEW.md#25-treeshap-explainability); isotonic is a literature proposal, and the k=50 comparison changes explainer mode as well as background. |
+| Review real-time service architecture and latency objective | Draft complete | [Section 2.8](docs/CHAPTER_2_LITERATURE_REVIEW.md#28-real-time-scoring-and-monitoring); P95 < 100 ms is a proposed project SLO, not a verified banking standard or achieved target. |
+| Complete literature synthesis and research-gap mapping | Draft complete; review process open | [Section 2.9](docs/CHAPTER_2_LITERATURE_REVIEW.md#29-synthesis-and-research-gap-mapping) maps evidence, gaps and project boundaries. A full month of searches, screening counts and outstanding full-text extraction are not documented. |
 
 ## Credit-card dataset and EDA
 
