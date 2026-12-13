@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-transfer-root-password}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-fraud_detection}
     ports:
-      - "3306:3306"
+      - "${MYSQL_HOST_PORT:-3307}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -18,10 +18,19 @@ services:
   api:
     build: .
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      mysql:
+        condition: service_healthy
     ports:
       - "8000:8000"
     environment:
       PREDICTION_HISTORY_PATH: /app/history/prediction_history.db
+      PREDICTION_HISTORY_BACKEND: mysql
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-transfer-root-password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-fraud_detection}
     volumes:
       - ./models:/app/models:ro
       - ./data:/app/data:ro

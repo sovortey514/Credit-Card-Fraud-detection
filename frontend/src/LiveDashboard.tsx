@@ -31,6 +31,34 @@ function dashboardViewFromLocation(): DashboardView {
 const WS_URL = import.meta.env.VITE_REPLAY_WS_URL ?? 'ws://localhost:8000/api/v1/replay/ws';
 const SPEEDS: ReplaySpeed[] = [1, 2, 5, 10, 50, 100, 250];
 
+function ReplayCharts({ events }: { events: ReplayEvent[] }) {
+  const buckets = useMemo(() => {
+    const groups = Array.from({ length: 10 }, () => ({ total: 0, flag: 0, step: 0, approve: 0 }));
+    events.forEach((event, index) => {
+      const bucket = groups[Math.min(9, Math.floor(index * 10 / events.length))];
+      bucket.total++;
+      if (event.route === 'flag') bucket.flag++;
+      else if (event.route === 'step_up') bucket.step++;
+      else bucket.approve++;
+    });
+    return groups;
+  }, [events]);
+  const scores = useMemo(() => {
+    const bins = Array<number>(10).fill(0);
+    events.forEach((event) => { bins[Math.max(0, Math.min(9, Math.floor(event.fraud_probability * 10)))]++; });
+    return bins;
+  }, [events]);
+  const maxBucket = Math.max(1, ...buckets.map((bucket) => bucket.total));
+  const maxScore = Math.max(1, ...scores);
+  const points = (key: 'total' | 'flag') => buckets.map((bucket, index) => `${index * 30 + 15},${110 - bucket[key] / maxBucket * 100}`).join(' ');
+  const card = 'dashboard-card rounded-2xl border border-slate-800 bg-[#0d1d2c] p-5';
+  return <section aria-label="Replay analytics" className="mb-6 grid gap-4 xl:grid-cols-3">
+    <article className={card}><h2 className="text-sm font-semibold text-white">Replay activity</h2><p className="mt-1 text-xs text-slate-500">Counts across 10 replay segments · cyan: transactions · rose: flagged</p>{events.length ? <><svg viewBox="0 0 300 120" className="mt-4 h-36 w-full" role="img" aria-label="Transaction and flagged counts across replay segments"><line x1="0" y1="110" x2="300" y2="110" stroke="#64748b" /><polyline points={points('total')} fill="none" stroke="#06b6d4" strokeWidth="3" /><polyline points={points('flag')} fill="none" stroke="#f43f5e" strokeWidth="3" /></svg><p className="text-xs text-slate-500">Replay start → latest · peak {maxBucket} transactions per segment</p></> : <p className="py-12 text-center text-sm text-slate-500">Start a replay to see activity.</p>}</article>
+    <article className={card}><h2 className="text-sm font-semibold text-white">Decision routes</h2><p className="mt-1 text-xs text-slate-500">Counts across replay segments · approved / step-up / flagged</p>{events.length ? <><svg viewBox="0 0 300 120" className="mt-4 h-36 w-full" role="img" aria-label="Stacked decision route counts across replay segments">{buckets.map((b, i) => { const scale = 100 / maxBucket; return <g key={i}><rect x={i * 30 + 5} y={110 - b.approve * scale} width="20" height={b.approve * scale} fill="#10b981" /><rect x={i * 30 + 5} y={110 - (b.approve + b.step) * scale} width="20" height={b.step * scale} fill="#f59e0b" /><rect x={i * 30 + 5} y={110 - b.total * scale} width="20" height={b.flag * scale} fill="#f43f5e" /></g>; })}</svg><p className="text-xs text-slate-500">Replay start → latest · green / amber / rose</p></> : <p className="py-12 text-center text-sm text-slate-500">Start a replay to see decisions.</p>}</article>
+    <article className={card}><h2 className="text-sm font-semibold text-white">Risk score distribution</h2><p className="mt-1 text-xs text-slate-500">Transactions in 10 percentage-point ranges</p>{events.length ? <><svg viewBox="0 0 300 120" className="mt-4 h-36 w-full" role="img" aria-label="Histogram of replay risk scores from zero to one hundred percent">{scores.map((count, i) => <rect key={i} x={i * 30 + 2} y={110 - count / maxScore * 100} width="26" height={count / maxScore * 100} fill="#06b6d4"><title>{`${i * 10}–${(i + 1) * 10}%: ${count} transactions`}</title></rect>)}</svg><p className="flex justify-between text-xs text-slate-500"><span>0%</span><span>100% · peak {maxScore} transactions</span></p></> : <p className="py-12 text-center text-sm text-slate-500">Start a replay to see risk scores.</p>}</article>
+  </section>;
+}
+
 type Alert = { request_id: string; created_at: string; model: string; probability: number; status: 'pending' | 'overdue' | 'reviewed'; disposition: string | null; notes: string | null };
 
 function AlertQueue({ reviewer }: { reviewer: string }) {
@@ -361,6 +389,7 @@ export default function LiveDashboard() {
           ))}
         </section>
 
+        <ReplayCharts events={events} />
         <section className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
           <article className="dashboard-card dashboard-feed overflow-hidden rounded-2xl border border-slate-800 bg-[#0d1d2c]">
             <div className="flex flex-col justify-between gap-4 border-b border-slate-800 px-5 py-4 sm:flex-row sm:items-center">

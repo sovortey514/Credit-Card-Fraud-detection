@@ -14,20 +14,61 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = Path(os.getenv("PREDICTION_HISTORY_PATH", str(ROOT / "data" / "prediction_history.db")))
 
 
+class MySQLConnection:
+    def __enter__(self):
+        import mysql.connector
+        self.connection = mysql.connector.connect(host=os.getenv("MYSQL_HOST", "localhost"), port=int(os.getenv("MYSQL_PORT", "3306")), user=os.getenv("MYSQL_USER", "root"), password=os.getenv("MYSQL_PASSWORD", ""), database=os.getenv("MYSQL_DATABASE", "fraud_detection"))
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        try:
+            self.connection.rollback() if exc_type else self.connection.commit()
+        finally:
+            self.connection.close()
+
+    def execute(self, sql, values=()):
+        cursor = self.connection.cursor(dictionary=True, buffered=True)
+        cursor.execute(sql.replace("?", "%s"), values)
+        return cursor
+
+
 class PredictionHistoryRepository:
     """Persist prediction metadata without storing raw PCA payloads."""
 
-    def __init__(self, path: Path = DEFAULT_PATH) -> None:
+    def __init__(self, path: Path | None = None) -> None:
+        self.mysql = path is None and os.getenv("PREDICTION_HISTORY_BACKEND", "sqlite").lower() == "mysql"
+        path = path or DEFAULT_PATH
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if not self.mysql:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
+        if self.mysql:
+            return MySQLConnection()
         connection = sqlite3.connect(self.path, timeout=5)
         connection.row_factory = sqlite3.Row
         return connection
 
     def _initialize(self) -> None:
+        if self.mysql:
+            with self._connect() as connection:
+                connection.execute("""CREATE TABLE IF NOT EXISTS prediction_history (
+                    id BIGINT AUTO_INCREMENT PRIMARY KEY, request_id VARCHAR(255) NOT NULL,
+                    source VARCHAR(255) NOT NULL, context_id VARCHAR(255), transaction_time DOUBLE NOT NULL,
+                    amount_hash CHAR(64) NOT NULL, model VARCHAR(255) NOT NULL, model_version VARCHAR(255) NOT NULL,
+                    feature_version VARCHAR(255) NOT NULL, probability DOUBLE NOT NULL, threshold DOUBLE NOT NULL,
+                    is_fraud INTEGER NOT NULL, latency_ms DOUBLE NOT NULL, created_at VARCHAR(40) NOT NULL,
+                    route VARCHAR(32) NOT NULL, triggered_rules LONGTEXT NOT NULL, top_contributions LONGTEXT NOT NULL,
+                    INDEX idx_prediction_created (created_at), INDEX idx_prediction_model (model), INDEX idx_prediction_request (request_id)
+                ) ENGINE=InnoDB""")
+                connection.execute("""CREATE TABLE IF NOT EXISTS analyst_dispositions (
+                    id BIGINT AUTO_INCREMENT PRIMARY KEY, request_id VARCHAR(255) NOT NULL,
+                    disposition VARCHAR(32) NOT NULL, reviewer_id VARCHAR(255) NOT NULL,
+                    notes TEXT NOT NULL, created_at VARCHAR(40) NOT NULL,
+                    INDEX idx_disposition_request (request_id, id)
+                ) ENGINE=InnoDB""")
+            return
         with self._connect() as connection:
             connection.execute(
                 """
@@ -175,7 +216,7 @@ class PredictionHistoryRepository:
                 """
             ).fetchone()
             latencies = [
-                float(item[0])
+                float(item["latency_ms"])
                 for item in connection.execute(
                     "SELECT latency_ms FROM prediction_history ORDER BY id DESC LIMIT ?",
                     (max(1, min(int(limit), 10_000)),),
