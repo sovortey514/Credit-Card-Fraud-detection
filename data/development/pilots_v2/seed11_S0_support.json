@@ -1,0 +1,327 @@
+{
+  "dataset": "D:\\Masters_Degree_Fraud_Detection\\money-transfer-fraud\\data\\development\\pilots_v2\\seed11_S0",
+  "hashes_valid": true,
+  "size_bytes": 4996535,
+  "label_support": [
+    {
+      "day": 146,
+      "total": {
+        "positive": 330,
+        "negative": 14902
+      },
+      "calibration": {
+        "positive": 175,
+        "negative": 8188
+      },
+      "threshold": {
+        "positive": 155,
+        "negative": 6714
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 148,
+      "total": {
+        "positive": 339,
+        "negative": 14900
+      },
+      "calibration": {
+        "positive": 183,
+        "negative": 8204
+      },
+      "threshold": {
+        "positive": 156,
+        "negative": 6696
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 150,
+      "total": {
+        "positive": 344,
+        "negative": 14890
+      },
+      "calibration": {
+        "positive": 186,
+        "negative": 8297
+      },
+      "threshold": {
+        "positive": 158,
+        "negative": 6593
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 152,
+      "total": {
+        "positive": 354,
+        "negative": 14869
+      },
+      "calibration": {
+        "positive": 187,
+        "negative": 8323
+      },
+      "threshold": {
+        "positive": 167,
+        "negative": 6546
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 154,
+      "total": {
+        "positive": 356,
+        "negative": 14775
+      },
+      "calibration": {
+        "positive": 185,
+        "negative": 8226
+      },
+      "threshold": {
+        "positive": 171,
+        "negative": 6549
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 156,
+      "total": {
+        "positive": 358,
+        "negative": 14788
+      },
+      "calibration": {
+        "positive": 192,
+        "negative": 8185
+      },
+      "threshold": {
+        "positive": 166,
+        "negative": 6603
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 158,
+      "total": {
+        "positive": 362,
+        "negative": 14808
+      },
+      "calibration": {
+        "positive": 190,
+        "negative": 8209
+      },
+      "threshold": {
+        "positive": 172,
+        "negative": 6599
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 160,
+      "total": {
+        "positive": 357,
+        "negative": 14902
+      },
+      "calibration": {
+        "positive": 186,
+        "negative": 8225
+      },
+      "threshold": {
+        "positive": 171,
+        "negative": 6677
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 162,
+      "total": {
+        "positive": 355,
+        "negative": 14879
+      },
+      "calibration": {
+        "positive": 187,
+        "negative": 8227
+      },
+      "threshold": {
+        "positive": 168,
+        "negative": 6652
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 164,
+      "total": {
+        "positive": 361,
+        "negative": 14756
+      },
+      "calibration": {
+        "positive": 196,
+        "negative": 8144
+      },
+      "threshold": {
+        "positive": 165,
+        "negative": 6612
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 166,
+      "total": {
+        "positive": 358,
+        "negative": 14739
+      },
+      "calibration": {
+        "positive": 194,
+        "negative": 8094
+      },
+      "threshold": {
+        "positive": 164,
+        "negative": 6645
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 168,
+      "total": {
+        "positive": 363,
+        "negative": 14683
+      },
+      "calibration": {
+        "positive": 201,
+        "negative": 8086
+      },
+      "threshold": {
+        "positive": 162,
+        "negative": 6597
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 170,
+      "total": {
+        "positive": 361,
+        "negative": 14755
+      },
+      "calibration": {
+        "positive": 207,
+        "negative": 8128
+      },
+      "threshold": {
+        "positive": 154,
+        "negative": 6627
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 172,
+      "total": {
+        "positive": 345,
+        "negative": 14798
+      },
+      "calibration": {
+        "positive": 209,
+        "negative": 8164
+      },
+      "threshold": {
+        "positive": 136,
+        "negative": 6634
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 174,
+      "total": {
+        "positive": 364,
+        "negative": 14791
+      },
+      "calibration": {
+        "positive": 211,
+        "negative": 8162
+      },
+      "threshold": {
+        "positive": 153,
+        "negative": 6629
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 176,
+      "total": {
+        "positive": 367,
+        "negative": 14764
+      },
+      "calibration": {
+        "positive": 215,
+        "negative": 8143
+      },
+      "threshold": {
+        "positive": 152,
+        "negative": 6621
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 178,
+      "total": {
+        "positive": 361,
+        "negative": 14785
+      },
+      "calibration": {
+        "positive": 209,
+        "negative": 8168
+      },
+      "threshold": {
+        "positive": 152,
+        "negative": 6617
+      },
+      "meets_gate": true
+    },
+    {
+      "day": 180,
+      "total": {
+        "positive": 354,
+        "negative": 14758
+      },
+      "calibration": {
+        "positive": 197,
+        "negative": 8180
+      },
+      "threshold": {
+        "positive": 157,
+        "negative": 6578
+      },
+      "meets_gate": true
+    }
+  ],
+  "geography": {
+    "legitimate_physical_over_200": 1070,
+    "geographical_fraud_physical_over_200": 0,
+    "other_fraud_physical_over_200": 26,
+    "online_observations": 30452,
+    "physical_zero_time_ties": 0,
+    "physical_cold_starts": 345
+  },
+  "behavioral_overlap": {
+    "legitimate": {
+      "count": 97760,
+      "amount_usd_q10_50_90": [
+        6.81,
+        19.64,
+        58.75
+      ],
+      "new_device_rate": 0.051738952536824874,
+      "ecommerce_rate": 0.3035904255319149,
+      "physical_speed_over_200": 1070
+    },
+    "fraud": {
+      "count": 2240,
+      "amount_usd_q10_50_90": [
+        8.597,
+        25.72,
+        77.59900000000002
+      ],
+      "new_device_rate": 0.05714285714285714,
+      "ecommerce_rate": 0.3450892857142857,
+      "physical_speed_over_200": 26
+    }
+  }
+}
