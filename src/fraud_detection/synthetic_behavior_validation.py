@@ -13,6 +13,8 @@ APPROVED_ENGINEERED_FEATURES = frozenset({
     "transaction_hour", "day_of_week", "is_weekend", "is_night", "tx_count_10min", "tx_count_1h",
     "tx_count_24h", "avg_amount_7d", "amount_ratio_7d", "time_since_last_tx", "distance_from_last_tx",
     "new_device", "new_merchant", "merchant_tx_count_1h", "currency_changed",
+    "avg_amount_7d_missing", "amount_ratio_7d_missing", "time_since_last_tx_missing",
+    "distance_from_last_tx_missing", "new_device_missing", "card_history_empty", "currency_changed_missing",
 })
 PREDICTIVE_INPUTS = RAW_PREDICTIVE_ATTRIBUTES | APPROVED_ENGINEERED_FEATURES
 
